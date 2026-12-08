@@ -32,7 +32,7 @@ jobs:
 A picture from the repository, scheduled:
 
 ```yaml
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: khiyandev/wepost247-action@v1
         with:
           api-key: ${{ secrets.WEPOST247_API_KEY }}
