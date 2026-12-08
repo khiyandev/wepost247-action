@@ -1,0 +1,70 @@
+name: 'WePost247: post to social media'
+description: 'Post, schedule or queue to Instagram, LinkedIn, YouTube, Bluesky, Mastodon, Threads, Telegram and more with WePost247'
+author: 'Khiyan Dev Private Limited'
+branding:
+  icon: 'send'
+  color: 'blue'
+inputs:
+  api-key:
+    description: 'WePost247 API key (store it as a repository secret, e.g. secrets.WEPOST247_API_KEY)'
+    required: true
+  profile:
+    description: 'Profile username whose connected accounts post'
+    required: true
+  platforms:
+    description: 'Platforms, separated by commas or new lines (e.g. "bluesky, linkedin")'
+    required: true
+  text:
+    description: 'The post text (the headline for YouTube and articles)'
+    required: true
+  description:
+    description: 'Long text: YouTube description, article body'
+    required: false
+  photos:
+    description: 'Photos: https URLs or files in the workspace, separated by commas or new lines'
+    required: false
+  video:
+    description: 'One video: an https URL or a file in the workspace'
+    required: false
+  document:
+    description: 'One document (LinkedIn, Telegram): an https URL or a file in the workspace'
+    required: false
+  scheduled-date:
+    description: 'Post later: ISO 8601 date and time, e.g. 2027-01-05T09:00 (local time in the time zone below unless it has an offset)'
+    required: false
+  timezone:
+    description: 'IANA time zone for scheduled-date, e.g. Europe/London'
+    required: false
+  add-to-queue:
+    description: 'true = post in the profile''s next free queue slot'
+    required: false
+    default: 'false'
+  first-comment:
+    description: 'First comment (LinkedIn, Bluesky)'
+    required: false
+  options:
+    description: 'Any per-platform options as JSON, e.g. {"youtube_privacy": "unlisted"}. List: https://wepost247.com/docs/posting'
+    required: false
+  idempotency-key:
+    description: 'Retry safely: the same key never posts twice (default: one key per step, run attempt and post content)'
+    required: false
+  base-url:
+    description: 'API address'
+    required: false
+    default: 'https://wepost247.com'
+  fail-on-error:
+    description: 'true = fail the step when a platform fails (partial or failed post)'
+    required: false
+    default: 'true'
+outputs:
+  request-id:
+    description: 'The request id (use it with the status API)'
+  job-id:
+    description: 'The job id'
+  status:
+    description: 'completed, partial, failed, or scheduled'
+  results:
+    description: 'Results per platform as JSON (url, post_id, error)'
+runs:
+  using: 'node24'
+  main: 'index.js'
